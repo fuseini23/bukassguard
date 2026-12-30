@@ -1,303 +1,550 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0757c9">
-<title>BukassGuard</title>
+<title>Bukass Guard</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f1f5fb;color:#17243a;font-family:Arial,sans-serif}
-header{background:#0757c9;color:white;padding:24px 18px}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0;color:#e3edff}
-main{max-width:850px;margin:22px auto;padding:0 14px}
-.card{background:white;padding:19px;border-radius:13px;margin-bottom:17px;box-shadow:0 2px 9px #0000000c}
-h2{font-size:19px;margin:0 0 15px}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd6e5;border-radius:8px;font-size:15px;background:white}
-button{background:#0757c9;color:white;border:0;padding:12px 16px;border-radius:8px;font-size:15px;cursor:pointer}
-button.danger{background:#b42318}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.stat{background:#edf4ff;padding:13px;border-radius:9px;text-align:center}
-.stat strong{display:block;font-size:24px;color:#0757c9}
-.contact{border:1px solid #e0e7f0;padding:14px;border-radius:10px;margin:10px 0}
-.contact-top{display:flex;align-items:center;gap:12px}
-.contact h3{margin:0 0 6px}
-.avatar{width:66px;height:66px;flex:0 0 66px;border-radius:50%;object-fit:cover;background:#e7eef9;border:1px solid #d5deeb}
-.avatar-fallback{display:flex;align-items:center;justify-content:center;color:#0757c9;font-size:23px;font-weight:bold}
-.small{font-size:13px;color:#66758a}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.actions button,.actions select{font-size:13px;padding:10px;margin:0;width:auto}
-footer{text-align:center;color:#68778d;font-size:12px;padding:20px}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f6fc;
+  color: #1d2939;
+}
+
+header {
+  background: #0757c9;
+  color: white;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 8px;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  width: 94%;
+  max-width: 850px;
+  margin: 20px auto;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+
+h2 {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat {
+  background: #eaf2ff;
+  padding: 15px 5px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #0757c9;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  background: white;
+}
+
+textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+button {
+  border: 0;
+  background: #0757c9;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button.secondary {
+  background: #64748b;
+}
+
+button.danger {
+  background: #dc2626;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.full {
+  width: 100%;
+}
+
+.small {
+  padding: 8px 11px;
+  font-size: 13px;
+}
+
+.contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 13px;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.photo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #dbeafe;
+  flex-shrink: 0;
+}
+
+.initial {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #0757c9;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info p {
+  margin: 5px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.status {
+  display: inline-block;
+  background: #eaf2ff;
+  color: #0757c9;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.empty {
+  color: #64748b;
+  text-align: center;
+  padding: 18px 5px;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-size: 12px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>BukassGuard</h1>
-<p>Your Facebook Contact & Friend Request Organizer</p>
+  <h1>Bukass Guard</h1>
+  <p>Your Facebook Contact & Friend Request Organizer</p>
 </header>
+
 <main>
+
 <section class="card">
-<h2>My Dashboard</h2>
-<div class="stats">
-<div class="stat"><strong id="total">0</strong>Total</div>
-<div class="stat"><strong id="pending">0</strong>Pending</div>
-<div class="stat"><strong id="accepted">0</strong>Accepted</div>
-</div>
+  <h2>My Dashboard</h2>
+  <div class="dashboard">
+    <div class="stat">
+      <strong id="total">0</strong>
+      Total
+    </div>
+    <div class="stat">
+      <strong id="pending">0</strong>
+      Pending
+    </div>
+    <div class="stat">
+      <strong id="accepted">0</strong>
+      Accepted
+    </div>
+  </div>
 </section>
 
 <section class="card">
-<h2>Find People</h2>
-<p>Search Facebook for people by name and country.</p>
-<label>Person's name</label>
-<input id="searchName" placeholder="Enter a name">
-<label>Country</label>
-<select id="searchCountry">
-<option>United States</option>
-<option>United Kingdom</option>
-<option>Canada</option>
-<option>Australia</option>
-<option>New Zealand</option>
-<option>Germany</option>
-</select>
-<button type="button" onclick="searchFacebook()">Search on Facebook</button>
-<p class="small">Facebook controls which people and search results are available.</p>
+  <h2>Find People</h2>
+  <p class="muted">
+    Search Google for Facebook profiles using a person's name and country.
+  </p>
+
+  <label for="searchName">Person's name</label>
+  <input id="searchName" type="text" placeholder="Enter a name">
+
+  <label for="searchCountry">Country</label>
+  <input id="searchCountry" type="text" placeholder="Enter a country">
+
+  <button class="full" onclick="findPeople()">
+    Find People
+  </button>
 </section>
 
 <section class="card">
-<h2>Add a Contact</h2>
-<form id="contactForm">
-<label>Person's name</label>
-<input id="name" placeholder="Enter person's name" required>
+  <h2>Add a Contact</h2>
 
-<label>Country</label>
-<select id="country" required>
-<option value="">Choose country</option>
-<option>United States</option>
-<option>United Kingdom</option>
-<option>Canada</option>
-<option>Australia</option>
-<option>New Zealand</option>
-<option>Germany</option>
-</select>
+  <form id="contactForm">
+    <label for="personName">Person's name</label>
+    <input id="personName" type="text" placeholder="Enter person's name" required>
 
-<label>Facebook profile picture (optional)</label>
-<input id="photo" type="file" accept="image/*">
-<p class="small">Choose a picture saved on your phone. The website does not fetch photos from Facebook automatically.</p>
+    <label for="country">Country</label>
+    <input id="country" type="text" placeholder="Choose country" required>
 
-<label>Friend request status</label>
-<select id="status">
-<option>Pending</option>
-<option>Accepted</option>
-<option>Declined</option>
-</select>
+    <label for="profilePicture">Facebook profile picture (optional)</label>
+    <input id="profilePicture" type="file" accept="image/*">
 
-<label>Notes (optional)</label>
-<textarea id="notes" rows="2" placeholder="Add a note"></textarea>
-<button type="submit" id="saveButton">Save Contact</button>
-</form>
+    <p class="muted">
+      Choose a picture saved on your phone.
+    </p>
+
+    <label for="friendStatus">Friend request status</label>
+    <select id="friendStatus">
+      <option value="Pending">Pending</option>
+      <option value="Accepted">Accepted</option>
+      <option value="Declined">Declined</option>
+    </select>
+
+    <label for="notes">Notes (optional)</label>
+    <textarea id="notes" placeholder="Add a note"></textarea>
+
+    <button class="full" type="submit">Save Contact</button>
+  </form>
 </section>
 
 <section class="card">
-<h2>My Contacts</h2>
-<label>Filter by country</label>
-<select id="filterCountry">
-<option value="">All countries</option>
-<option>United States</option>
-<option>United Kingdom</option>
-<option>Canada</option>
-<option>Australia</option>
-<option>New Zealand</option>
-<option>Germany</option>
-</select>
+  <h2>My Contacts</h2>
 
-<label>Filter by status</label>
-<select id="filterStatus">
-<option value="">All statuses</option>
-<option>Pending</option>
-<option>Accepted</option>
-<option>Declined</option>
-</select>
-<div id="contacts"></div>
+  <label for="filterStatus">Filter contacts</label>
+  <select id="filterStatus" onchange="displayContacts()">
+    <option value="All">All statuses</option>
+    <option value="Pending">Pending</option>
+    <option value="Accepted">Accepted</option>
+    <option value="Declined">Declined</option>
+  </select>
+
+  <div id="contactsList"></div>
 </section>
 
-<section class="card">
-<h2>Account Safety Guide</h2>
-<p>Send requests to people you genuinely want to connect with.</p>
-<p>Avoid sending too many requests in a short period.</p>
-<p>Respect Facebook's limits and rules.</p>
-<p>Never share your Facebook password or login codes.</p>
-</section>
 </main>
 
-<footer>BukassGuard | Contact Organizer</footer>
+<footer>
+  Bukass Guard — Facebook Contact Organizer
+  <br>
+  This website does not send friend requests or messages automatically.
+</footer>
 
 <script>
-let people=JSON.parse(localStorage.getItem("bukassguard_contacts")||"[]");
+const STORAGE_KEY = "bukassguard_contacts";
 
-function searchFacebook(){
- const name=document.getElementById("searchName").value.trim();
- const country=document.getElementById("searchCountry").value;
- if(!name){alert("Enter a person's name first.");return;}
- const query=encodeURIComponent(name+" "+country);
- window.open("https://www.facebook.com/search/people/?q="+query,"_blank");
+let contacts = [];
+
+try {
+  contacts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+} catch (error) {
+  contacts = [];
 }
 
-function compressPhoto(file){
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onerror=()=>reject(new Error("Could not read that picture."));
-  reader.onload=()=>{
-   const img=new Image();
-   img.onerror=()=>reject(new Error("That picture could not be opened."));
-   img.onload=()=>{
-    const canvas=document.createElement("canvas");
-    const max=320;
-    const scale=Math.min(1,max/Math.max(img.width,img.height));
-    canvas.width=Math.round(img.width*scale);
-    canvas.height=Math.round(img.height*scale);
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",0.72));
-   };
-   img.src=reader.result;
-  };
-  reader.readAsDataURL(file);
- });
+function saveToStorage() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
 }
 
-document.getElementById("contactForm").addEventListener("submit",async function(e){
- e.preventDefault();
- const button=document.getElementById("saveButton");
- button.disabled=true;
- button.textContent="Saving...";
- try{
-  const file=document.getElementById("photo").files[0];
-  const photo=file?await compressPhoto(file):"";
-  people.push({
-   id:Date.now(),
-   name:document.getElementById("name").value.trim(),
-   country:document.getElementById("country").value,
-   status:document.getElementById("status").value,
-   notes:document.getElementById("notes").value.trim(),
-   photo:photo
+function findPeople() {
+  const name = document.getElementById("searchName").value.trim();
+  const country = document.getElementById("searchCountry").value.trim();
+
+  if (!name) {
+    alert("Please enter the person's name.");
+    return;
+  }
+
+  const searchText = 'site:facebook.com "' + name + '" ' + country;
+  const googleUrl = "https://www.google.com/search?q=" +
+    encodeURIComponent(searchText);
+
+  window.location.href = googleUrl;
+}
+
+function compressImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      const image = new Image();
+
+      image.onload = function() {
+        const canvas = document.createElement("canvas");
+        const maxSize = 320;
+
+        let width = image.width;
+        let height = image.height;
+
+        if (width > height && width > maxSize) {
+          height = Math.round(height * maxSize / width);
+          width = maxSize;
+        } else if (height > maxSize) {
+          width = Math.round(width * maxSize / height);
+          height = maxSize;
+        }
+
+        canvas.width = width;
+        canvas.height = height;
+
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0, width, height);
+
+        resolve(canvas.toDataURL("image/jpeg", 0.65));
+      };
+
+      image.onerror = reject;
+      image.src = event.target.result;
+    };
+
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
   });
-  save();
+}
+
+document.getElementById("contactForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("personName").value.trim();
+  const country = document.getElementById("country").value.trim();
+  const status = document.getElementById("friendStatus").value;
+  const notes = document.getElementById("notes").value.trim();
+  const pictureFile = document.getElementById("profilePicture").files[0];
+
+  let photo = "";
+
+  if (pictureFile) {
+    try {
+      photo = await compressImage(pictureFile);
+    } catch (error) {
+      alert("The picture could not be loaded. Please try another picture.");
+      return;
+    }
+  }
+
+  const contact = {
+    id: Date.now().toString(),
+    name,
+    country,
+    status,
+    notes,
+    photo
+  };
+
+  contacts.push(contact);
+
+  try {
+    saveToStorage();
+  } catch (error) {
+    contacts.pop();
+    alert("Storage is full. Please choose a smaller picture.");
+    return;
+  }
+
   this.reset();
- }catch(err){
-  alert(err.message||"Could not save this picture. Try a smaller image.");
- }finally{
-  button.disabled=false;
-  button.textContent="Save Contact";
- }
+  displayContacts();
+  alert("Contact saved successfully.");
 });
 
-function save(){
- try{
-  localStorage.setItem("bukassguard_contacts",JSON.stringify(people));
-  render();
- }catch(err){
-  alert("Your browser storage is full. Try removing a large photo or use a smaller picture.");
- }
-}
-
-function changeStatus(id,status){
- const p=people.find(x=>x.id===id);
- if(p){p.status=status;save();}
-}
-
-function removePerson(id){
- if(confirm("Remove this contact?")){
-  people=people.filter(x=>x.id!==id);
-  save();
- }
-}
-
-function render(){
- const country=document.getElementById("filterCountry").value;
- const status=document.getElementById("filterStatus").value;
- document.getElementById("total").textContent=people.length;
- document.getElementById("pending").textContent=people.filter(p=>p.status==="Pending").length;
- document.getElementById("accepted").textContent=people.filter(p=>p.status==="Accepted").length;
- const area=document.getElementById("contacts");
- area.innerHTML="";
- const list=people.filter(p=>(!country||p.country===country)&&(!status||p.status===status));
- if(!list.length){
-  area.textContent="No contacts found. Add your first contact above.";
-  return;
- }
- list.forEach(p=>{
-  const item=document.createElement("div");
-  item.className="contact";
-  const top=document.createElement("div");
-  top.className="contact-top";
-
-  if(p.photo){
-   const photo=document.createElement("img");
-   photo.className="avatar";
-   photo.src=p.photo;
-   photo.alt=p.name+" profile picture";
-   top.appendChild(photo);
-  }else{
-   const placeholder=document.createElement("div");
-   placeholder.className="avatar avatar-fallback";
-   placeholder.textContent=(p.name||"?").trim().charAt(0).toUpperCase();
-   top.appendChild(placeholder);
-  }
-
-  const details=document.createElement("div");
-  const title=document.createElement("h3");
-  title.textContent=p.name;
-  details.appendChild(title);
-  const info=document.createElement("p");
-  info.className="small";
-  info.textContent=p.country+" • "+p.status;
-  details.appendChild(info);
-  top.appendChild(details);
-  item.appendChild(top);
-
-  if(p.notes){
-   const note=document.createElement("p");
-   note.textContent=p.notes;
-   item.appendChild(note);
-  }
-
-  const actions=document.createElement("div");
-  actions.className="actions";
-
-  if(p.status==="Accepted"){
-   const chat=document.createElement("button");
-   chat.textContent="Start Conversation";
-   chat.onclick=()=>window.open("https://www.facebook.com/search/people/?q="+encodeURIComponent(p.name),"_blank");
-   actions.appendChild(chat);
-  }
-
-  const update=document.createElement("select");
-  ["Pending","Accepted","Declined"].forEach(s=>{
-   const option=document.createElement("option");
-   option.value=s;
-   option.textContent="Set: "+s;
-   if(s===p.status)option.selected=true;
-   update.appendChild(option);
+function updateStatus(id, newStatus) {
+  contacts = contacts.map(contact => {
+    if (contact.id === id) {
+      return {...contact, status: newStatus};
+    }
+    return contact;
   });
-  update.onchange=()=>changeStatus(p.id,update.value);
-  actions.appendChild(update);
 
-  const remove=document.createElement("button");
-  remove.textContent="Remove";
-  remove.className="danger";
-  remove.onclick=()=>removePerson(p.id);
-  actions.appendChild(remove);
-
-  item.appendChild(actions);
-  area.appendChild(item);
- });
+  saveToStorage();
+  displayContacts();
 }
 
-document.getElementById("filterCountry").addEventListener("change",render);
-document.getElementById("filterStatus").addEventListener("change",render);
-render();
+function removeContact(id) {
+  if (!confirm("Are you sure you want to remove this contact?")) {
+    return;
+  }
+
+  contacts = contacts.filter(contact => contact.id !== id);
+  saveToStorage();
+  displayContacts();
+}
+
+function startConversation(name) {
+  const url = "https://www.facebook.com/messages/";
+  window.open(url, "_blank");
+}
+
+function displayContacts() {
+  const list = document.getElementById("contactsList");
+  const filter = document.getElementById("filterStatus").value;
+
+  document.getElementById("total").textContent = contacts.length;
+
+  document.getElementById("pending").textContent =
+    contacts.filter(c => c.status === "Pending").length;
+
+  document.getElementById("accepted").textContent =
+    contacts.filter(c => c.status === "Accepted").length;
+
+  const filtered = filter === "All"
+    ? contacts
+    : contacts.filter(c => c.status === filter);
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="empty">No contacts found.</div>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  filtered.forEach(contact => {
+    const card = document.createElement("div");
+    card.className = "contact";
+
+    const photoArea = document.createElement("div");
+
+    if (contact.photo) {
+      const img = document.createElement("img");
+      img.className = "photo";
+      img.src = contact.photo;
+      img.alt = contact.name + " profile picture";
+      photoArea.appendChild(img);
+    } else {
+      const initial = document.createElement("div");
+      initial.className = "initial";
+      initial.textContent = contact.name.charAt(0).toUpperCase();
+      photoArea.appendChild(initial);
+    }
+
+    const info = document.createElement("div");
+    info.className = "contact-info";
+
+    const name = document.createElement("strong");
+    name.textContent = contact.name;
+
+    const country = document.createElement("p");
+    country.textContent = contact.country + " • " + contact.status;
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = "Status: " + contact.status;
+
+    const notes = document.createElement("p");
+    notes.textContent = contact.notes || "No note added";
+
+    const statusLabel = document.createElement("label");
+    statusLabel.textContent = "Set status:";
+
+    const select = document.createElement("select");
+
+    ["Pending", "Accepted", "Declined"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      if (contact.status === value) option.selected = true;
+      select.appendChild(option);
+    });
+
+    select.addEventListener("change", () => {
+      updateStatus(contact.id, select.value);
+    });
+
+    info.appendChild(name);
+    info.appendChild(country);
+    info.appendChild(status);
+    info.appendChild(notes);
+    info.appendChild(statusLabel);
+    info.appendChild(select);
+
+    if (contact.status === "Accepted") {
+      const chatButton = document.createElement("button");
+      chatButton.className = "small";
+      chatButton.textContent = "Start Conversation";
+      chatButton.addEventListener("click", () => {
+        startConversation(contact.name);
+      });
+      info.appendChild(chatButton);
+    }
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "danger small";
+    removeButton.textContent = "Remove";
+    removeButton.addEventListener("click", () => {
+      removeContact(contact.id);
+    });
+
+    info.appendChild(document.createElement("br"));
+    info.appendChild(removeButton);
+
+    card.appendChild(photoArea);
+    card.appendChild(info);
+    list.appendChild(card);
+  });
+}
+
+displayContacts();
 </script>
+
 </body>
 </html>
