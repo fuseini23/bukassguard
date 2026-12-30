@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0757c9">
+<title>BukassGuard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fb;color:#17243a;font-family:Arial,sans-serif}
+header{background:#0757c9;color:white;padding:24px 18px}
+header h1{margin:0;font-size:28px}
+header p{margin:7px 0 0;color:#e3edff}
+main{max-width:850px;margin:22px auto;padding:0 14px}
+.card{background:white;padding:19px;border-radius:13px;margin-bottom:17px;box-shadow:0 2px 9px #0000000c}
+h2{font-size:19px;margin:0 0 15px}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #ccd6e5;border-radius:8px;font-size:15px;background:white}
+button{background:#0757c9;color:white;border:0;padding:12px 16px;border-radius:8px;font-size:15px;cursor:pointer}
+button.danger{background:#b42318}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#edf4ff;padding:13px;border-radius:9px;text-align:center}
+.stat strong{display:block;font-size:24px;color:#0757c9}
+.contact{border:1px solid #e0e7f0;padding:14px;border-radius:10px;margin:10px 0}
+.contact h3{margin:0 0 6px}
+.small{font-size:13px;color:#66758a}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button,.actions select{font-size:13px;padding:10px;margin:0;width:auto}
+footer{text-align:center;color:#68778d;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>BukassGuard</h1>
+<p>Your Facebook Contact & Friend Request Organizer</p>
+</header>
+<main>
+<section class="card">
+<h2>My Dashboard</h2>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong>Total</div>
+<div class="stat"><strong id="pending">0</strong>Pending</div>
+<div class="stat"><strong id="accepted">0</strong>Accepted</div>
+</div>
+</section>
+
+<section class="card">
+<h2>Find People</h2>
+<p>Search Facebook for people by name and country.</p>
+<label>Person's name</label>
+<input id="searchName" placeholder="Enter a name">
+<label>Country</label>
+<select id="searchCountry">
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>New Zealand</option>
+<option>Germany</option>
+</select>
+<button type="button" onclick="searchFacebook()">Search on Facebook</button>
+<p class="small">Facebook controls which people and search results are available.</p>
+</section>
+
+<section class="card">
+<h2>Add a Contact</h2>
+<form id="contactForm">
+<label>Person's name</label>
+<input id="name" placeholder="Enter person's name" required>
+<label>Country</label>
+<select id="country" required>
+<option value="">Choose country</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>New Zealand</option>
+<option>Germany</option>
+</select>
+<label>Friend request status</label>
+<select id="status">
+<option>Pending</option>
+<option>Accepted</option>
+<option>Declined</option>
+</select>
+<label>Notes (optional)</label>
+<textarea id="notes" rows="2" placeholder="Add a note"></textarea>
+<button type="submit">Save Contact</button>
+</form>
+</section>
+
+<section class="card">
+<h2>My Contacts</h2>
+<label>Filter by country</label>
+<select id="filterCountry">
+<option value="">All countries</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>New Zealand</option>
+<option>Germany</option>
+</select>
+<label>Filter by status</label>
+<select id="filterStatus">
+<option value="">All statuses</option>
+<option>Pending</option>
+<option>Accepted</option>
+<option>Declined</option>
+</select>
+<div id="contacts"></div>
+</section>
+
+<section class="card">
+<h2>Account Safety Guide</h2>
+<p>Send requests to people you genuinely want to connect with.</p>
+<p>Avoid sending too many requests in a short period.</p>
+<p>Respect Facebook's limits and rules.</p>
+<p>Never share your Facebook password or login codes.</p>
+</section>
+</main>
+<footer>BukassGuard | Contact Organizer</footer>
+
+<script>
+let people=JSON.parse(localStorage.getItem("bukassguard_contacts")||"[]");
+
+function searchFacebook(){
+ const name=document.getElementById("searchName").value.trim();
+ const country=document.getElementById("searchCountry").value;
+ if(!name){alert("Enter a person's name first.");return;}
+ const query=encodeURIComponent(name+" "+country);
+ window.open("https://www.facebook.com/search/people/?q="+query,"_blank");
+}
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ people.push({
+ id:Date.now(),
+ name:document.getElementById("name").value.trim(),
+ country:document.getElementById("country").value,
+ status:document.getElementById("status").value,
+ notes:document.getElementById("notes").value.trim()
+ });
+ save();
+ this.reset();
+});
+
+function save(){
+ localStorage.setItem("bukassguard_contacts",JSON.stringify(people));
+ render();
+}
+
+function changeStatus(id,status){
+ const p=people.find(x=>x.id===id);
+ if(p){p.status=status;save();}
+}
+
+function removePerson(id){
+ if(confirm("Remove this contact?")){
+ people=people.filter(x=>x.id!==id);
+ save();
+ }
+}
+
+function render(){
+ const country=document.getElementById("filterCountry").value;
+ const status=document.getElementById("filterStatus").value;
+ document.getElementById("total").textContent=people.length;
+ document.getElementById("pending").textContent=people.filter(p=>p.status==="Pending").length;
+ document.getElementById("accepted").textContent=people.filter(p=>p.status==="Accepted").length;
+
+ const area=document.getElementById("contacts");
+ area.innerHTML="";
+ const list=people.filter(p=>(!country||p.country===country)&&(!status||p.status===status));
+
+ if(!list.length){area.textContent="No contacts found. Add your first contact above.";return;}
+
+ list.forEach(p=>{
+ const item=document.createElement("div");
+ item.className="contact";
+ const title=document.createElement("h3");
+ title.textContent=p.name;
+ item.appendChild(title);
+ const info=document.createElement("p");
+ info.className="small";
+ info.textContent=p.country+" • "+p.status;
+ item.appendChild(info);
+
+ if(p.notes){
+ const note=document.createElement("p");
+ note.textContent=p.notes;
+ item.appendChild(note);
+ }
+
+ const actions=document.createElement("div");
+ actions.className="actions";
+
+ if(p.status==="Accepted"){
+ const chat=document.createElement("button");
+ chat.textContent="Start Conversation";
+ chat.onclick=()=>window.open("https://www.facebook.com/search/people/?q="+encodeURIComponent(p.name)," _blank");
+ actions.appendChild(chat);
+ }
+
+ const update=document.createElement("select");
+ ["Pending","Accepted","Declined"].forEach(s=>{
+ const option=document.createElement("option");
+ option.value=s;
+ option.textContent="Set: "+s;
+ if(s===p.status)option.selected=true;
+ update.appendChild(option);
+ });
+ update.onchange=()=>changeStatus(p.id,update.value);
+ actions.appendChild(update);
+
+ const remove=document.createElement("button");
+ remove.textContent="Remove";
+ remove.className="danger";
+ remove.onclick=()=>removePerson(p.id);
+ actions.appendChild(remove);
+ item.appendChild(actions);
+ area.appendChild(item);
+ });
+}
+
+document.getElementById("filterCountry").addEventListener("change",render);
+document.getElementById("filterStatus").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
