@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0757c9">
+<meta name="theme-color" content="#6b7280">
 <title>Bukass Guard</title>
 
 <style>
@@ -14,12 +14,12 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f2f6fc;
-  color: #1d2939;
+  background: #f3f4f6;
+  color: #374151;
 }
 
 header {
-  background: #0757c9;
+  background: #6b7280;
   color: white;
   padding: 35px 15px;
   text-align: center;
@@ -45,12 +45,13 @@ main {
   background: white;
   padding: 22px;
   border-radius: 13px;
-  box-shadow: 0 3px 15px #00000010;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 3px 15px #0000000d;
 }
 
 h2 {
   margin-top: 0;
-  color: #0757c9;
+  color: #4b5563;
   text-align: center;
 }
 
@@ -63,10 +64,15 @@ label {
 input, select {
   width: 100%;
   padding: 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 16px;
   background: white;
+  color: #374151;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #9ca3af;
 }
 
 button {
@@ -75,7 +81,7 @@ button {
   margin-top: 22px;
   border: none;
   border-radius: 8px;
-  background: #0757c9;
+  background: #4b5563;
   color: white;
   font-size: 17px;
   font-weight: bold;
@@ -83,12 +89,12 @@ button {
 }
 
 button:active {
-  opacity: .8;
+  background: #374151;
 }
 
 .info {
   text-align: center;
-  color: #64748b;
+  color: #6b7280;
   font-size: 13px;
   line-height: 1.6;
   margin-top: 18px;
@@ -96,7 +102,7 @@ button:active {
 
 footer {
   text-align: center;
-  color: #64748b;
+  color: #6b7280;
   font-size: 12px;
   padding: 25px;
 }
@@ -143,7 +149,6 @@ footer {
       </select>
 
       <button type="submit">Find People</button>
-
     </form>
 
     <div class="info">
